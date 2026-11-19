@@ -1,0 +1,38 @@
+name: Update formula
+
+# Polls rather than being pushed to: matcha's release runs on the Gitea mirror too, and a
+# cross-repo dispatch would need a PAT stored in matcha. Six hours of lag is fine for a CLI.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'matcha tag (default: latest release)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./update-formula.sh $TAG
+        env:
+          TAG: ${{ inputs.tag }}
+      - name: Test the formula before publishing it
+        run: |
+          git diff --quiet && { echo "already current"; exit 0; }
+          brew tap-new --no-git local/test
+          cp Formula/matcha.rb "$(brew --repository local/test)/Formula/"
+          brew install local/test/matcha
+          brew test local/test/matcha
+      - name: Commit
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "matcha $(grep -m1 '^  version' Formula/matcha.rb | cut -d'"' -f2)"
+          git push
