@@ -1,10 +1,11 @@
 name: Update formula
 
 # Polls rather than being pushed to: matcha's release runs on the Gitea mirror too, and a
-# cross-repo dispatch would need a PAT stored in matcha. Six hours of lag is fine for a CLI.
+# cross-repo dispatch would need a PAT stored in matcha. Run it by hand after a release; the
+# daily schedule only catches a forgotten run.
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       tag:
@@ -16,8 +17,10 @@ permissions:
 
 jobs:
   update:
-    runs-on: macos-15
+    # Not macOS: GitHub often had no arm64 Mac to give and cancelled the job after 15 minutes.
+    runs-on: ubuntu-latest
     steps:
+      - run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
       - uses: actions/checkout@v5
       - run: ./update-formula.sh $TAG
         env:
