@@ -2,28 +2,28 @@
 class Matcha < Formula
   desc "CLI for the green-tea TypeScript framework: scaffold, generate, run"
   homepage "https://green-tea.expressive-tea.io/docs/guides/cli/"
-  version "26.11.0-rc.3"
+  version "26.11.0-rc.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.3/matcha-aarch64-apple-darwin.tar.gz"
-      sha256 "3d322f7180ef86b70ee218c591270f35c16aacfef9de4335b3b949b105dd5273"
+      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.4/matcha-aarch64-apple-darwin.tar.gz"
+      sha256 "490ea5a5570d15d1faae4612fed19637a9d8740121bc6f49cbb784c914ec7d07"
     end
     on_intel do
-      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.3/matcha-x86_64-apple-darwin.tar.gz"
-      sha256 "40588cc5c4b5440566ebc4b5f62c6f6a41d650dcd77e5d8f534019d576effae1"
+      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.4/matcha-x86_64-apple-darwin.tar.gz"
+      sha256 "4aeed2b476474e14529a195b4d45b2496bde03bb23fb209939d96d6c10ad1c79"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.3/matcha-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a0909bf94ae8e6139202bf365e694162c9ebfbcc9b5751340ed528e211718e3c"
+      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.4/matcha-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "97e12e463f26f57b445cb8e70cffc7ab13e74e4eb7ddc7a5f71f7e1636c2f3b5"
     end
     on_intel do
-      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.3/matcha-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "53238daa3eb1b18cdd06af04673bffd49ed8d8a9d318c63c0c37496d90d2eba4"
+      url "https://github.com/Expressive-Tea/matcha/releases/download/v26.11.0-rc.4/matcha-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "b5007836a038b098909d01a3af3dc670a4aeb4e81e9ec9f61e5e6aecc5a15f53"
     end
   end
 
